@@ -1,3 +1,171 @@
-<html>
-    <h1>ПРОВЕРКА</h1>
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Цифровой оК</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Шапка -->
+    <header class="header">
+      <div class="header__inner">
+        <a href="#" class="logo" aria-label="Цифровой оК">
+          <span class="logo__dark"><span class="logo__big">Ц</span>ифровой</span>
+          <span class="logo__blue">о<span class="logo__big">К</span></span>
+        </a>
+
+        <button class="burger" type="button" aria-label="Открыть меню">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main">
+      <!-- Карточки тренажеров -->
+      <section class="cards-section" aria-label="Тренажеры">
+        <div class="cards-grid">
+          <article class="card">
+            <h2 class="card__title">Охота на мошенников</h2>
+            <p class="card__desc">
+              Научитесь распознавать обман по телефону и в СМС.
+            </p>
+            <a href="#" class="btn">Начать</a>
+          </article>
+
+          <article class="card">
+            <h2 class="card__title">Запись к врачу</h2>
+            <p class="card__desc">
+              Пройдите пошаговый симулятор записи в поликлинику без очередей.
+            </p>
+            <a href="#" class="btn">Начать</a>
+          </article>
+
+          <article class="card">
+            <h2 class="card__title">Посылка к двери</h2>
+            <p class="card__desc">
+              Потренируйтесь безопасно заказывать продукты и лекарства на дом.
+            </p>
+            <a href="#" class="btn">Начать</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- Достижения -->
+      <section class="achievements-section" aria-labelledby="achievements-title">
+        <h2 id="achievements-title" class="section-title">Ваши достижения</h2>
+
+        <div class="achievements-list">
+          <!-- Достижение 1: Щит -->
+          <div class="achievement">
+            <div class="achievement__circle">
+              <svg class="achievement__icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="shieldGrad" x1="20" y1="15" x2="60" y2="65" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1998D5" />
+                    <stop offset="55%" stop-color="#276EC7" />
+                    <stop offset="100%" stop-color="#5B4B9E" />
+                  </linearGradient>
+                  <linearGradient id="shieldBorder" x1="20" y1="15" x2="60" y2="65" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#76C7F0" />
+                    <stop offset="100%" stop-color="#9A89D6" />
+                  </linearGradient>
+                </defs>
+                <path
+                  d="M40 14L20 22V39C20 51.8 28.5 63.4 40 66.5C51.5 63.4 60 51.8 60 39V22L40 14Z"
+                  fill="url(#shieldGrad)"
+                  stroke="url(#shieldBorder)"
+                  stroke-width="2.5"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M40 18.5L24.5 24.8V39C24.5 49.4 31.1 58.9 40 61.7C48.9 58.9 55.5 49.4 55.5 39V24.8L40 18.5Z"
+                  stroke="rgba(255,255,255,0.45)"
+                  stroke-width="1.2"
+                />
+              </svg>
+            </div>
+            <span class="achievement__label">Охота на мошенников</span>
+          </div>
+
+          <!-- Достижение 2: Забота / Запись к врачу -->
+          <div class="achievement">
+            <div class="achievement__circle">
+              <svg class="achievement__icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                  <linearGradient id="handGrad" x1="15" y1="45" x2="55" y2="65" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#5B4B9E" />
+                    <stop offset="100%" stop-color="#2A75C7" />
+                  </linearGradient>
+                </defs>
+                <!-- Сердце -->
+                <path
+                  d="M41 44C41 44 27 35.5 27 26.8C27 22.8 30.2 19.8 34 19.8C36.8 19.8 39.3 21.4 41 23.7C42.7 21.4 45.2 19.8 48 19.8C51.8 19.8 55 22.8 55 26.8C55 35.5 41 44 41 44Z"
+                  stroke="#3697D1"
+                  stroke-width="2.2"
+                  stroke-linejoin="round"
+                />
+                <!-- Круг с плюсом -->
+                <circle cx="54" cy="22" r="8" fill="#18A4D8" />
+                <path d="M54 18.5V25.5M50.5 22H57.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+                <!-- Рука -->
+                <path
+                  d="M23 51L33 47.5C35.2 46.8 37.6 47.2 39.5 48.5L44.5 51.5H54C56.2 51.5 58 53.2 58 55.2C58 56.5 57.2 57.6 56 58.1L42.5 62.5C39.8 63.4 36.8 63.2 34.2 61.9L25.5 57.5"
+                  stroke="#2B77C7"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M17 50.5L22.5 48L27.5 59.5L22 62L17 50.5Z"
+                  fill="url(#handGrad)"
+                />
+              </svg>
+            </div>
+            <span class="achievement__label">Запись к врачу</span>
+          </div>
+
+          <!-- Достижение 3: Курьер на скутере -->
+          <div class="achievement">
+            <div class="achievement__circle">
+              <svg class="achievement__icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <!-- Линии скорости -->
+                <line x1="17" y1="26" x2="26" y2="26" stroke="#8FB8E8" stroke-width="2" stroke-linecap="round" />
+                <line x1="15" y1="30" x2="23" y2="30" stroke="#8FB8E8" stroke-width="2" stroke-linecap="round" />
+                <line x1="18" y1="34" x2="25" y2="34" stroke="#8FB8E8" stroke-width="2" stroke-linecap="round" />
+                <!-- Коробка доставки -->
+                <rect x="20" y="37" width="11" height="10" rx="1.5" fill="#F59E0B" />
+                <rect x="20" y="37" width="11" height="3" rx="1" fill="#D97706" />
+                <!-- Курьер -->
+                <circle cx="38" cy="24" r="4.5" fill="#2563EB" />
+                <path d="M38 20.5C40.5 20.5 42.5 22 43 24H34C34.5 22 36 20.5 38 20.5Z" fill="#1D4ED8" />
+                <path d="M34 30C34 28.5 35.5 28 37.5 28H40C41.5 28 42.5 29 43 31L46 36H41L39 43H33L34 30Z" fill="#3B82F6" />
+                <!-- Скутер -->
+                <path d="M22 48H47L51 35H47L44 45H31L27 48H22Z" fill="#60A5FA" />
+                <path d="M47 33H52V36H47V33Z" fill="#2563EB" />
+                <path d="M21 51C21 47.5 24 45 28 45H46C51 45 55 48 56 52H21V51Z" fill="#93C5FD" />
+                <!-- Колеса -->
+                <circle cx="28" cy="54" r="5" fill="#1E3A8A" />
+                <circle cx="28" cy="54" r="2" fill="#E5E7EB" />
+                <circle cx="51" cy="54" r="5" fill="#1E3A8A" />
+                <circle cx="51" cy="54" r="2" fill="#E5E7EB" />
+              </svg>
+            </div>
+            <span class="achievement__label">Посылка к двери</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer"></footer>
+  </div>
+</body>
 </html>
