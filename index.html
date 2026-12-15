@@ -4,32 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Цифровой оК</title>
+  <link rel="icon" type="image/svg+xml" href="img/achievement-shield.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+<base target="_blank">
 </head>
 <body>
   <div class="page-wrapper">
     <!-- Шапка -->
     <header class="header">
       <div class="header__inner">
-        <a href="#" class="logo" aria-label="Цифровой оК">
-          <span class="logo__dark"><span class="logo__big">Ц</span>ифровой</span>
-          <span class="logo__blue">о<span class="logo__big">К</span></span>
+        <a href="index.html" class="logo" aria-label="Перейти на главную страницу «Цифровой оК»" title="На главную">
+          <img class="logo__image" src="img/logo.svg" alt="Цифровой оК" />
         </a>
 
-        <button class="burger" type="button" aria-label="Открыть меню">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button class="accessibility-toggle" type="button"
+                aria-label="Увеличить размер текста" aria-pressed="false">
+          А+
         </button>
       </div>
     </header>
 
     <!-- Основной контент -->
-    <main class="main">
-      <!-- Карточки тренажеров -->
+    <main class="main" id="homeMain">
       <section class="cards-section" aria-label="Тренажеры">
         <div class="cards-grid">
           <article class="card">
@@ -37,7 +36,7 @@
             <p class="card__desc">
               Научитесь распознавать обман по телефону и в СМС.
             </p>
-            <a href="#" class="btn">Начать</a>
+            <a href="#trainer" class="btn" data-start-quiz>Начать</a>
           </article>
 
           <article class="card">
@@ -45,7 +44,7 @@
             <p class="card__desc">
               Пройдите пошаговый симулятор записи в поликлинику без очередей.
             </p>
-            <a href="#" class="btn">Начать</a>
+            <a href="#doctor" class="btn" data-start-doctor>Начать</a>
           </article>
 
           <article class="card">
@@ -53,119 +52,1079 @@
             <p class="card__desc">
               Потренируйтесь безопасно заказывать продукты и лекарства на дом.
             </p>
-            <a href="#" class="btn">Начать</a>
+            <a href="#delivery" class="btn" data-start-delivery>Начать</a>
           </article>
         </div>
       </section>
 
-      <!-- Достижения -->
       <section class="achievements-section" aria-labelledby="achievements-title">
         <h2 id="achievements-title" class="section-title">Ваши достижения</h2>
 
         <div class="achievements-list">
-          <!-- Достижение 1: Щит -->
-          <div class="achievement">
+          <div class="achievement" id="scamAchievement">
             <div class="achievement__circle">
-              <svg class="achievement__icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="shieldGrad" x1="20" y1="15" x2="60" y2="65" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#1998D5" />
-                    <stop offset="55%" stop-color="#276EC7" />
-                    <stop offset="100%" stop-color="#5B4B9E" />
-                  </linearGradient>
-                  <linearGradient id="shieldBorder" x1="20" y1="15" x2="60" y2="65" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#76C7F0" />
-                    <stop offset="100%" stop-color="#9A89D6" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M40 14L20 22V39C20 51.8 28.5 63.4 40 66.5C51.5 63.4 60 51.8 60 39V22L40 14Z"
-                  fill="url(#shieldGrad)"
-                  stroke="url(#shieldBorder)"
-                  stroke-width="2.5"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M40 18.5L24.5 24.8V39C24.5 49.4 31.1 58.9 40 61.7C48.9 58.9 55.5 49.4 55.5 39V24.8L40 18.5Z"
-                  stroke="rgba(255,255,255,0.45)"
-                  stroke-width="1.2"
-                />
-              </svg>
+              <img class="achievement__icon" src="img/achievement-shield.svg" alt="Щит — достижение «Охота на мошенников»" />
             </div>
             <span class="achievement__label">Охота на мошенников</span>
           </div>
 
-          <!-- Достижение 2: Забота / Запись к врачу -->
-          <div class="achievement">
+          <div class="achievement" id="doctorAchievement">
             <div class="achievement__circle">
-              <svg class="achievement__icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="handGrad" x1="15" y1="45" x2="55" y2="65" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#5B4B9E" />
-                    <stop offset="100%" stop-color="#2A75C7" />
-                  </linearGradient>
-                </defs>
-                <!-- Сердце -->
-                <path
-                  d="M41 44C41 44 27 35.5 27 26.8C27 22.8 30.2 19.8 34 19.8C36.8 19.8 39.3 21.4 41 23.7C42.7 21.4 45.2 19.8 48 19.8C51.8 19.8 55 22.8 55 26.8C55 35.5 41 44 41 44Z"
-                  stroke="#3697D1"
-                  stroke-width="2.2"
-                  stroke-linejoin="round"
-                />
-                <!-- Круг с плюсом -->
-                <circle cx="54" cy="22" r="8" fill="#18A4D8" />
-                <path d="M54 18.5V25.5M50.5 22H57.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
-                <!-- Рука -->
-                <path
-                  d="M23 51L33 47.5C35.2 46.8 37.6 47.2 39.5 48.5L44.5 51.5H54C56.2 51.5 58 53.2 58 55.2C58 56.5 57.2 57.6 56 58.1L42.5 62.5C39.8 63.4 36.8 63.2 34.2 61.9L25.5 57.5"
-                  stroke="#2B77C7"
-                  stroke-width="2.2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-                <path
-                  d="M17 50.5L22.5 48L27.5 59.5L22 62L17 50.5Z"
-                  fill="url(#handGrad)"
-                />
-              </svg>
+              <img class="achievement__icon" src="img/achievement-doctor.svg" alt="Рука с медицинским символом — достижение «Запись к врачу»" />
             </div>
             <span class="achievement__label">Запись к врачу</span>
           </div>
 
-          <!-- Достижение 3: Курьер на скутере -->
-          <div class="achievement">
+          <div class="achievement" id="deliveryAchievement">
             <div class="achievement__circle">
-              <svg class="achievement__icon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Линии скорости -->
-                <line x1="17" y1="26" x2="26" y2="26" stroke="#8FB8E8" stroke-width="2" stroke-linecap="round" />
-                <line x1="15" y1="30" x2="23" y2="30" stroke="#8FB8E8" stroke-width="2" stroke-linecap="round" />
-                <line x1="18" y1="34" x2="25" y2="34" stroke="#8FB8E8" stroke-width="2" stroke-linecap="round" />
-                <!-- Коробка доставки -->
-                <rect x="20" y="37" width="11" height="10" rx="1.5" fill="#F59E0B" />
-                <rect x="20" y="37" width="11" height="3" rx="1" fill="#D97706" />
-                <!-- Курьер -->
-                <circle cx="38" cy="24" r="4.5" fill="#2563EB" />
-                <path d="M38 20.5C40.5 20.5 42.5 22 43 24H34C34.5 22 36 20.5 38 20.5Z" fill="#1D4ED8" />
-                <path d="M34 30C34 28.5 35.5 28 37.5 28H40C41.5 28 42.5 29 43 31L46 36H41L39 43H33L34 30Z" fill="#3B82F6" />
-                <!-- Скутер -->
-                <path d="M22 48H47L51 35H47L44 45H31L27 48H22Z" fill="#60A5FA" />
-                <path d="M47 33H52V36H47V33Z" fill="#2563EB" />
-                <path d="M21 51C21 47.5 24 45 28 45H46C51 45 55 48 56 52H21V51Z" fill="#93C5FD" />
-                <!-- Колеса -->
-                <circle cx="28" cy="54" r="5" fill="#1E3A8A" />
-                <circle cx="28" cy="54" r="2" fill="#E5E7EB" />
-                <circle cx="51" cy="54" r="5" fill="#1E3A8A" />
-                <circle cx="51" cy="54" r="2" fill="#E5E7EB" />
-              </svg>
+              <img class="achievement__icon" src="img/achievement-delivery.svg" alt="Курьер на скутере — достижение «Посылка к двери»" />
             </div>
             <span class="achievement__label">Посылка к двери</span>
           </div>
         </div>
+
+        <div class="achievements-reset-row">
+          <button class="btn btn--secondary" type="button" id="resetAchievementsBtn">
+            Сбросить достижения
+          </button>
+        </div>
+
       </section>
     </main>
 
-    <!-- Подвал -->
+    <!-- Тренажёр «Охота на мошенников» -->
+    <main class="quiz-main" id="quizApp" hidden>
+      <section id="quizQuestionView" aria-live="polite">
+        <div class="quiz-topic">
+          <span>Тема: Борьба с мошенниками</span>
+          <img class="quiz-topic__figure" src="img/achievement-shield.svg" alt="" />
+        </div>
+        <div class="quiz-progress" id="quizProgressText">Вопрос 1 из 10</div>
+
+        <section class="quiz-panel">
+          <span class="quiz-situation-label">Ситуация:</span>
+          <p class="quiz-situation" id="quizSituation"></p>
+        </section>
+
+        <section class="quiz-panel">
+          <h1 class="quiz-question">Как вы поступите?</h1>
+          <div class="quiz-options" id="quizOptions"></div>
+          <div id="quizFeedback" class="quiz-feedback" hidden></div>
+          <div class="quiz-next-wrap" id="quizNextWrap" hidden>
+            <button class="quiz-action" type="button" id="quizNext">Следующий вопрос</button>
+          </div>
+        </section>
+      </section>
+
+      <section id="quizResultView" hidden aria-live="polite">
+        <div class="quiz-topic">
+          <span>Тема: Борьба с мошенниками</span>
+          <img class="quiz-topic__figure" src="img/achievement-shield.svg" alt="" />
+        </div>
+        <div class="quiz-result">
+          <img class="quiz-result__icon" src="img/quiz-celebration.svg" alt="" />
+          <h1>Тест завершён!</h1>
+          <p class="quiz-result__caption">Ваш результат:</p>
+          <div class="quiz-score" id="quizScore">0 из 10</div>
+          <p class="quiz-result__message" id="quizResultMessage"></p>
+          <div class="quiz-result__actions">
+            <button class="quiz-action quiz-action--restart" type="button" id="quizRestart">Начать заново</button>
+            <button class="quiz-action quiz-action--errors" type="button" id="quizShowErrors">Посмотреть ошибки</button>
+            <button class="quiz-action quiz-action--home" type="button" id="quizGoHome">Вернуться в меню</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="quizErrorsView" hidden aria-live="polite">
+        <h1 class="errors-heading">Разбор ошибок</h1>
+        <div id="quizErrorsList"></div>
+        <div class="quiz-next-wrap">
+          <button class="quiz-action" type="button" data-back-result>К результатам</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= ПЕСОЧНИЦА "ЗАПИСЬ К ВРАЧУ" ================= -->
+    <main class="doctor-app" id="doctorApp" hidden>
+      <div class="sandbox-header">
+        <h2>Электронная регистратура</h2>
+        <p>Учебная запись — данные не отправляются</p>
+      </div>
+
+      <div class="doctor-steps">
+        <div class="doctor-step" id="stepDoctor">
+          <h3>1. Выберите врача</h3>
+          <div class="doctor-grid" id="doctorList"></div>
+          <div class="doctor-back-row">
+            <button class="btn btn--secondary" type="button" data-doctor-back-home>В главное меню</button>
+          </div>
+        </div>
+
+        <div class="doctor-step" id="stepDateTime" hidden>
+          <h3>2. Выберите дату и время</h3>
+          <div class="date-picker" id="datePicker"></div>
+          <div class="time-slots" id="timeSlots"></div>
+          <div class="doctor-back-row">
+            <button class="btn btn--secondary" type="button" data-doctor-back-doctor>Назад к выбору врача</button>
+          </div>
+        </div>
+
+        <div class="doctor-step" id="stepPatient" hidden>
+          <h3>3. Данные пациента</h3>
+          <p class="hint">Используйте вымышленные данные или выберите учебного пациента.</p>
+          <div class="patient-form">
+            <button class="btn btn--secondary" type="button" id="fillPatientBtn">Заполнить учебными данными</button>
+            <input type="text" id="patientName" placeholder="Фамилия и имя" class="sandbox-input" />
+            <input type="text" id="patientPhone" placeholder="Телефон" class="sandbox-input" />
+            <button class="btn" type="button" id="confirmDoctorBtn">Подтвердить запись</button>
+            <button class="btn btn--secondary" type="button" data-doctor-back-datetime>Назад к выбору даты и времени</button>
+          </div>
+        </div>
+
+        <div class="doctor-step" id="stepTicket" hidden>
+          <h3>Запись подтверждена!</h3>
+          <div class="ticket" id="doctorTicket"></div>
+          <div class="doctor-back-row">
+            <button class="btn" type="button" id="doctorRestart">Записаться ещё раз</button>
+            <button class="btn btn--secondary" type="button" data-doctor-back-home>В главное меню</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= ПЕСОЧНИЦА "ПОСЫЛКА К ДВЕРИ" ================= -->
+    <main class="delivery-app" id="deliveryApp" hidden>
+      <section id="deliveryChoose" class="delivery-choose">
+        <div class="sandbox-header">
+          <h2>Выберите сервис доставки</h2>
+          <p>Учебный заказ — оплата не производится</p>
+        </div>
+
+        <div class="delivery-choose__grid">
+          <button class="delivery-provider delivery-provider--magnit" type="button" data-provider="magnit">
+            <img class="delivery-provider__logo-img" src="img/magnit_logo1.svg" alt="Магнит"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="delivery-provider__logo" style="display:none;background:#e30613;">М</span>
+            <span class="delivery-provider__name">Магнит</span>
+            <span class="delivery-provider__desc">Гипермаркет у дома</span>
+          </button>
+
+          <button class="delivery-provider delivery-provider--dodo" type="button" data-provider="dodo">
+            <img class="delivery-provider__logo-img" src="img/dodo_logo1.png" alt="Додо Пицца"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="delivery-provider__logo" style="display:none;background:#ff6900;border-radius:50%;">D</span>
+            <span class="delivery-provider__name">Додо Пицца</span>
+            <span class="delivery-provider__desc">Пицца и закуски</span>
+          </button>
+
+          <button class="delivery-provider delivery-provider--samokat" type="button" data-provider="samokat">
+            <img class="delivery-provider__logo-img" src="img/samokat_logo1.svg" alt="Самокат"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <span class="delivery-provider__logo" style="display:none;background:#ff3b6b;border-radius:50%;">С</span>
+            <span class="delivery-provider__name">Самокат</span>
+            <span class="delivery-provider__desc">Быстрая доставка</span>
+          </button>
+        </div>
+      </section>
+
+      <section id="deliveryShop" hidden></section>
+    </main>
+
     <footer class="footer"></footer>
   </div>
+
+  <script>
+    // ================= ПЕРЕКЛЮЧЕНИЕ РАЗМЕРА ТЕКСТА =================
+    const fontToggle = document.querySelector(".accessibility-toggle");
+    fontToggle.addEventListener("click", () => {
+      const isLarge = document.documentElement.classList.toggle("large-text");
+      fontToggle.setAttribute("aria-pressed", String(isLarge));
+      fontToggle.setAttribute("aria-label", isLarge
+        ? "Вернуть обычный размер текста"
+        : "Увеличить размер текста");
+      fontToggle.textContent = isLarge ? "А−" : "А+";
+    });
+
+    // ================= ПЕРЕКЛЮЧЕНИЕ ЭКРАНОВ =================
+    const homeMain = document.getElementById("homeMain");
+    const quizApp = document.getElementById("quizApp");
+    const doctorApp = document.getElementById("doctorApp");
+    const deliveryApp = document.getElementById("deliveryApp");
+
+    function showScreen(screen) {
+      homeMain.hidden = screen !== "home";
+      quizApp.hidden = screen !== "quiz";
+      doctorApp.hidden = screen !== "doctor";
+      deliveryApp.hidden = screen !== "delivery";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // ================= ДОСТИЖЕНИЯ =================
+    function unlockAchievement(key) {
+      const map = {
+        doctor: { id: "doctorAchievement", storage: "digitalOk.doctorPassed" },
+        delivery: { id: "deliveryAchievement", storage: "digitalOk.deliveryPassed" }
+      };
+      const entry = map[key];
+      if (!entry) return;
+      const el = document.getElementById(entry.id);
+      if (el) el.classList.add("achievement--unlocked");
+      try { localStorage.setItem(entry.storage, "true"); } catch (e) {}
+    }
+
+    (function loadAchievements() {
+      if (localStorage.getItem("digitalOk.doctorPassed") === "true") {
+        document.getElementById("doctorAchievement")?.classList.add("achievement--unlocked");
+      }
+      if (localStorage.getItem("digitalOk.deliveryPassed") === "true") {
+        document.getElementById("deliveryAchievement")?.classList.add("achievement--unlocked");
+      }
+    }
+    )();
+
+    function resetAchievements() {
+      try {
+        localStorage.removeItem("digitalOk.doctorPassed");
+        localStorage.removeItem("digitalOk.deliveryPassed");
+        localStorage.removeItem("digitalOk.scamHuntPassed");
+      } catch (e) {}
+
+      document.querySelectorAll(".achievement").forEach(el => {
+        el.classList.remove("achievement--unlocked");
+        const circle = el.querySelector(".achievement__circle");
+        if (circle) circle.setAttribute("aria-label", "Достижение пока не получено");
+      });
+    }
+
+    document.getElementById("resetAchievementsBtn")?.addEventListener("click", () => {
+      resetAchievements();
+    });
+
+
+
+    // ================= ТРЕНАЖЁР «ОХОТА НА МОШЕННИКОВ» =================
+    const quizQuestions = [
+      {
+        situation: "Вам пришло СМС: «Вы выиграли супер приз! Чтобы его получить, отправьте код из СМС с номера 900».",
+        options: ["Отправить код", "Продолжить диалог", "Игнорировать сообщение", "Позвонить по номеру, от которого пришло сообщение"],
+        correct: 2,
+        explanation: "Настоящие банки и организаторы никогда не просят пересылать секретные коды из СМС. Такое сообщение нужно проигнорировать или удалить."
+      },
+      {
+        situation: "Вам звонит человек, который представляется сотрудником банка. Он говорит, что с вашей карты пытаются списать деньги, и просит назвать код из СМС.",
+        options: ["Назвать код, чтобы остановить операцию", "Завершить разговор и самостоятельно позвонить в банк по номеру на карте", "Продиктовать только первые цифры кода", "Перевести деньги на «безопасный счёт»"],
+        correct: 1,
+        explanation: "Сотрудники банка не запрашивают коды подтверждения и не переводят деньги на специальные «безопасные счета». Позвоните в банк по официальному номеру."
+      },
+      {
+        situation: "В мессенджере знакомый просит срочно занять деньги и присылает номер карты. Сообщение написано необычно, хотя имя и фотография знакомые.",
+        options: ["Сразу перевести деньги", "Попросить прислать ещё одно сообщение", "Уточнить просьбу личным звонком знакомому по сохранённому номеру", "Отправить небольшую сумму для проверки"],
+        correct: 2,
+        explanation: "Аккаунт знакомого могли взломать. Перед переводом денег свяжитесь с человеком по известному вам номеру или другим привычным способом."
+      },
+      {
+        situation: "На сайте появилось окно: «Ваш компьютер заражён! Срочно позвоните специалисту по указанному номеру».",
+        options: ["Позвонить по номеру из окна", "Сообщить незнакомцу данные банковской карты", "Закрыть подозрительное окно и проверить устройство известной защитной программой", "Установить программу, которую предложит звонящий"],
+        correct: 2,
+        explanation: "Такие предупреждения могут быть уловкой, чтобы заставить вас позвонить мошенникам или установить вредоносную программу. Не используйте контакты из подозрительного окна."
+      },
+      {
+        situation: "Вам прислали ссылку на получение выплаты. Для оформления просят ввести данные карты, срок действия и код на обратной стороне.",
+        options: ["Ввести все данные, чтобы получить выплату", "Переслать ссылку родственникам", "Проверить информацию на официальном сайте ведомства, самостоятельно набрав его адрес", "Ввести данные карты, но не указывать имя"],
+        correct: 2,
+        explanation: "Для получения выплаты не нужно вводить секретные данные карты на неизвестных страницах. Проверяйте информацию только через официальные сайты и приложения."
+      },
+      {
+        situation: "Вам звонят якобы из службы доставки и просят назвать код из СМС для подтверждения получения посылки.",
+        options: ["Назвать код, не читая сообщение", "Проверить статус заказа в официальном приложении или на сайте службы доставки", "Отправить фотографию банковской карты", "Продиктовать код и адрес"],
+        correct: 1,
+        explanation: "Не сообщайте коды из СМС неизвестным людям. Проверьте заказ самостоятельно в официальном приложении или по контактам службы доставки."
+      },
+      {
+        situation: "В социальной сети вы увидели объявление о продаже телефона по очень низкой цене. Продавец просит полную предоплату переводом на карту.",
+        options: ["Перевести деньги, пока предложение не исчезло", "Попросить продавца прислать фото паспорта", "Проверить продавца и выбрать безопасный способ оплаты с защитой покупателя", "Перевести деньги на карту другого человека"],
+        correct: 2,
+        explanation: "Слишком низкая цена и требование полной предоплаты могут быть признаками обмана. Проверяйте продавца и используйте безопасные способы оплаты."
+      },
+      {
+        situation: "Вам пришло письмо якобы от государственного сервиса. В нём сообщают о проблеме с аккаунтом и предлагают перейти по ссылке и ввести пароль.",
+        options: ["Перейти по ссылке из письма", "Ответить на письмо и отправить пароль", "Открыть официальный сайт самостоятельно и проверить уведомления там", "Переслать письмо всем знакомым"],
+        correct: 2,
+        explanation: "Мошенники копируют оформление официальных писем. Не переходите по сомнительным ссылкам и проверяйте уведомления через официальный сайт или приложение."
+      },
+      {
+        situation: "Незнакомец предлагает установить приложение для «защиты денег» и просит включить демонстрацию экрана телефона.",
+        options: ["Установить приложение по его инструкции", "Включить демонстрацию, но закрыть банковское приложение", "Отказаться, завершить разговор и удалить подозрительное приложение, если оно уже установлено", "Сообщить незнакомцу пароль от телефона"],
+        correct: 2,
+        explanation: "Демонстрация экрана и сторонние приложения удалённого доступа могут позволить посторонним увидеть ваши данные и управлять устройством. Не выполняйте такие просьбы."
+      },
+      {
+        situation: "Человек по телефону представляется полицейским и говорит, что ваши деньги нужно срочно перевести, чтобы «помочь поймать преступников».",
+        options: ["Перевести деньги по указанным реквизитам", "Назвать данные карты для проверки", "Прекратить разговор и самостоятельно связаться с полицией по официальному номеру", "Снять все деньги и передать курьеру"],
+        correct: 2,
+        explanation: "Правоохранительные органы не требуют переводить деньги на специальные счета или передавать их курьерам. Не выполняйте указания незнакомца и проверьте информацию через официальные контакты."
+      }
+    ];
+
+    const questionView = document.getElementById("quizQuestionView");
+    const resultView = document.getElementById("quizResultView");
+    const errorsView = document.getElementById("quizErrorsView");
+    const situationEl = document.getElementById("quizSituation");
+    const optionsEl = document.getElementById("quizOptions");
+    const feedbackEl = document.getElementById("quizFeedback");
+    const nextWrap = document.getElementById("quizNextWrap");
+    const progressText = document.getElementById("quizProgressText");
+    const scoreEl = document.getElementById("quizScore");
+    const resultMessage = document.getElementById("quizResultMessage");
+    const errorsList = document.getElementById("quizErrorsList");
+    const scamAchievement = document.getElementById("scamAchievement");
+    const SCAM_ACHIEVEMENT_KEY = "digitalOk.scamHuntPassed";
+
+    function updateScamAchievement(isUnlocked) {
+      if (!scamAchievement) return;
+      scamAchievement.classList.toggle("achievement--unlocked", isUnlocked);
+      const circle = scamAchievement.querySelector(".achievement__circle");
+      if (circle) {
+        circle.setAttribute("aria-label", isUnlocked ? "Достижение получено" : "Достижение пока не получено");
+      }
+    }
+
+    try {
+      updateScamAchievement(localStorage.getItem(SCAM_ACHIEVEMENT_KEY) === "true");
+    } catch (error) {
+      updateScamAchievement(false);
+    }
+
+    let currentQuestion = 0;
+    let answers = [];
+    let answeredCurrent = false;
+
+    function showQuizView(view) {
+      questionView.hidden = view !== "question";
+      resultView.hidden = view !== "result";
+      errorsView.hidden = view !== "errors";
+    }
+
+    function startQuiz() {
+      currentQuestion = 0;
+      answers = [];
+      answeredCurrent = false;
+      showScreen("quiz");
+      showQuizView("question");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const question = quizQuestions[currentQuestion];
+      answeredCurrent = false;
+      progressText.textContent = `Вопрос ${currentQuestion + 1} из ${quizQuestions.length}`;
+      situationEl.textContent = question.situation;
+      optionsEl.innerHTML = "";
+      feedbackEl.hidden = true;
+      nextWrap.hidden = true;
+
+      question.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-option";
+        button.textContent = option;
+        button.addEventListener("click", () => chooseAnswer(index));
+        optionsEl.appendChild(button);
+      });
+    }
+
+    function chooseAnswer(selectedIndex) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const question = quizQuestions[currentQuestion];
+      const isCorrect = selectedIndex === question.correct;
+      answers[currentQuestion] = selectedIndex;
+
+      [...optionsEl.children].forEach((button, index) => {
+        button.disabled = true;
+        if (index === question.correct) button.classList.add("is-correct");
+        if (index === selectedIndex && !isCorrect) button.classList.add("is-wrong");
+      });
+
+      feedbackEl.hidden = false;
+      feedbackEl.innerHTML = `<strong>${isCorrect ? "Верно!" : "Это неверный ответ."}</strong>${question.explanation}`;
+      document.getElementById("quizNext").textContent =
+        currentQuestion === quizQuestions.length - 1 ? "Посмотреть результат" : "Следующий вопрос";
+      nextWrap.hidden = false;
+
+      requestAnimationFrame(() => {
+        feedbackEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    }
+
+    function finishQuiz() {
+      const score = answers.reduce((total, answer, index) =>
+        total + (answer === quizQuestions[index].correct ? 1 : 0), 0);
+      scoreEl.textContent = `${score} из ${quizQuestions.length}`;
+
+      if (score >= 7) {
+        updateScamAchievement(true);
+        try { localStorage.setItem(SCAM_ACHIEVEMENT_KEY, "true"); } catch (error) {}
+      }
+
+      if (score === 10) {
+        resultMessage.textContent = "Отличная работа! Вы прекрасно распознаёте уловки мошенников и умеете защищать свои данные. Продолжайте в том же духе!";
+      } else if (score >= 7) {
+        resultMessage.textContent = "Хороший результат! Вы уже хорошо ориентируетесь в вопросах безопасности. Разберите ошибки, чтобы закрепить знания.";
+      } else if (score >= 4) {
+        resultMessage.textContent = "Неплохое начало! Некоторые ситуации могут быть непростыми. Посмотрите разбор ошибок и попробуйте ещё раз.";
+      } else {
+        resultMessage.textContent = "Не расстраивайтесь! Главное — теперь вы знаете, на что обращать внимание. Изучите объяснения и пройдите тренажёр ещё раз.";
+      }
+
+      showQuizView("result");
+    }
+
+    function renderErrors() {
+      const mistakes = quizQuestions
+        .map((question, index) => ({ question, index, selected: answers[index] }))
+        .filter(item => item.selected !== item.question.correct);
+
+      errorsList.innerHTML = "";
+      if (mistakes.length === 0) {
+        errorsList.innerHTML = '<div class="quiz-empty-errors">Ошибок нет! Вы ответили правильно на все вопросы. Отличная работа!</div>';
+        return;
+      }
+
+      mistakes.forEach(({ question, index, selected }) => {
+        const card = document.createElement("article");
+        card.className = "error-card";
+        card.innerHTML = `
+          <p class="error-card__number">Вопрос №${index + 1}</p>
+          <p class="error-card__situation">${question.situation}</p>
+          <div class="error-answer error-answer--wrong">${question.options[selected]}</div>
+          <div class="error-answer error-answer--correct">${question.options[question.correct]}</div>
+          <p class="error-explanation"><strong>Пояснение:</strong><br>${question.explanation}</p>
+        `;
+        errorsList.appendChild(card);
+      });
+    }
+
+    document.querySelector("[data-start-quiz]").addEventListener("click", (e) => {
+      e.preventDefault();
+      startQuiz();
+    });
+
+    document.querySelector("[data-back-result]").addEventListener("click", () => showQuizView("result"));
+    document.getElementById("quizRestart").addEventListener("click", startQuiz);
+    document.getElementById("quizGoHome").addEventListener("click", () => {
+      showScreen("home");
+    });
+    document.getElementById("quizShowErrors").addEventListener("click", () => {
+      renderErrors();
+      showQuizView("errors");
+    });
+    document.getElementById("quizNext").addEventListener("click", () => {
+      if (currentQuestion < quizQuestions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        finishQuiz();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+
+    // ================= ПЕСОЧНИЦА "ЗАПИСЬ К ВРАЧУ" =================
+    const doctors = [
+      { id: "therapist", name: "Терапевт", cabinet: "101", days: [1, 2, 3, 4, 5] },
+      { id: "cardiologist", name: "Кардиолог", cabinet: "205", days: [1, 3, 5] },
+      { id: "ophthalmologist", name: "Офтальмолог", cabinet: "312", days: [2, 4] },
+      { id: "neurologist", name: "Невролог", cabinet: "408", days: [1, 4] }
+    ];
+
+    let selectedDoctor = null;
+    let selectedDate = null;
+    let selectedTime = null;
+
+    function initDoctorSandbox() {
+      selectedDoctor = null;
+      selectedDate = null;
+      selectedTime = null;
+      document.getElementById("stepDoctor").hidden = false;
+      document.getElementById("stepDateTime").hidden = true;
+      document.getElementById("stepPatient").hidden = true;
+      document.getElementById("stepTicket").hidden = true;
+      document.getElementById("patientName").value = "";
+      document.getElementById("patientPhone").value = "";
+
+      const list = document.getElementById("doctorList");
+      list.innerHTML = "";
+      doctors.forEach(doc => {
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = "doctor-card";
+        card.textContent = doc.name;
+        card.addEventListener("click", () => selectDoctor(doc));
+        list.appendChild(card);
+      });
+    }
+
+    function selectDoctor(doc) {
+      selectedDoctor = doc;
+      document.getElementById("stepDoctor").hidden = true;
+      document.getElementById("stepDateTime").hidden = false;
+      document.getElementById("stepPatient").hidden = true;
+      document.getElementById("stepTicket").hidden = true;
+      renderDates(doc);
+    }
+
+    function renderDates(doc) {
+      const picker = document.getElementById("datePicker");
+      const slots = document.getElementById("timeSlots");
+      picker.innerHTML = "";
+      slots.innerHTML = "";
+      selectedDate = null;
+      selectedTime = null;
+
+      const today = new Date();
+      let rendered = 0;
+      for (let i = 1; i <= 14 && rendered < 8; i++) {
+        const date = new Date(today);
+        date.setDate(today.getDate() + i);
+        if (!doc.days.includes(date.getDay())) continue;
+        rendered++;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "date-btn";
+        btn.textContent = date.toLocaleDateString("ru-RU", { day: "numeric", month: "short", weekday: "short" });
+        btn.addEventListener("click", (e) => selectDate(date, e.currentTarget));
+        picker.appendChild(btn);
+      }
+    }
+
+    function selectDate(date, btn) {
+      selectedDate = date;
+      selectedTime = null;
+      document.querySelectorAll(".date-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const slots = document.getElementById("timeSlots");
+      slots.innerHTML = "";
+      ["09:00", "10:30", "12:00", "14:30", "16:00", "17:30"].forEach(time => {
+        const tBtn = document.createElement("button");
+        tBtn.type = "button";
+        tBtn.className = "time-btn";
+        tBtn.textContent = time;
+        tBtn.addEventListener("click", () => {
+          selectedTime = time;
+          document.querySelectorAll(".time-btn").forEach(b => b.classList.remove("active"));
+          tBtn.classList.add("active");
+          document.getElementById("stepDateTime").hidden = true;
+          document.getElementById("stepPatient").hidden = false;
+        });
+        slots.appendChild(tBtn);
+      });
+    }
+
+    document.getElementById("fillPatientBtn").addEventListener("click", () => {
+      document.getElementById("patientName").value = "Иванов Иван";
+      document.getElementById("patientPhone").value = "+7 (999) 123-45-67";
+    });
+
+    document.getElementById("confirmDoctorBtn").addEventListener("click", () => {
+      const name = document.getElementById("patientName").value.trim();
+      if (!name) { alert("Введите имя пациента"); return; }
+      if (!selectedDoctor || !selectedDate || !selectedTime) {
+        alert("Пожалуйста, выберите врача, дату и время.");
+        return;
+      }
+
+      document.getElementById("stepPatient").hidden = true;
+      document.getElementById("stepTicket").hidden = false;
+
+      const ticket = document.getElementById("doctorTicket");
+      ticket.innerHTML = `
+        <p><strong>Пациент:</strong> ${name}</p>
+        <p><strong>Врач:</strong> ${selectedDoctor.name}</p>
+        <p><strong>Дата:</strong> ${selectedDate.toLocaleDateString("ru-RU")}</p>
+        <p><strong>Время:</strong> ${selectedTime}</p>
+        <p><strong>Кабинет:</strong> ${selectedDoctor.cabinet}</p>
+        <p class="ticket-note">Это учебная запись. Не является реальным документом.</p>
+      `;
+      unlockAchievement("doctor");
+    });
+
+    document.getElementById("doctorRestart").addEventListener("click", initDoctorSandbox);
+
+    doctorApp.addEventListener("click", (e) => {
+      if (e.target.closest("[data-doctor-back-home]")) {
+        showScreen("home");
+        return;
+      }
+      if (e.target.closest("[data-doctor-back-doctor]")) {
+        document.getElementById("stepDateTime").hidden = true;
+        document.getElementById("stepPatient").hidden = true;
+        document.getElementById("stepDoctor").hidden = false;
+        return;
+      }
+      if (e.target.closest("[data-doctor-back-datetime]")) {
+        document.getElementById("stepPatient").hidden = true;
+        document.getElementById("stepDateTime").hidden = false;
+        return;
+      }
+    });
+
+    // ================= ПЕСОЧНИЦА "ПОСЫЛКА К ДВЕРИ" =================
+    const deliveryChoose = document.getElementById("deliveryChoose");
+    const deliveryShop = document.getElementById("deliveryShop");
+
+    const PROVIDERS = {
+      magnit: {
+        name: "Магнит",
+        theme: "theme-magnit",
+        address: "г. Новокузнецк",
+        defaultTitle: "Рекомендуем",
+        categories: ["Скидки", "Молочное", "Готовая еда", "Сладкое", "Чай, кофе"],
+        products: [
+          { id: "m1", name: "Горошек зелёный 400г", price: 109.99, oldPrice: 149.99, badge: "Финальная цена", image: "img/products/green-peas.png", category: "Скидки" },
+          { id: "m2", name: "Рис для плова Увелка 800г", price: 125.99, oldPrice: 159.99, badge: "Финальная цена", image: "img/products/rice.png", category: "Скидки" },
+          { id: "m3", name: "Шампунь Garnier Fructis 400мл", price: 459.99, oldPrice: 549.99, badge: "Финальная цена", image: "img/products/shampoo.png", category: "Скидки" },
+          { id: "m4", name: "Молоко Простоквашино 2.5% 930мл", price: 109.99, badge: "Финальная цена", image: "img/products/milk.png", category: "Молочное" },
+          { id: "m5", name: "Бальзам-ополаскиватель Garnier", price: 469.99, oldPrice: 569.99, badge: "Финальная цена", image: "img/products/balm.png", category: "Скидки" },
+          { id: "m6", name: "Томаты черри 200г", price: 159.99, oldPrice: 259.99, badge: "Финальная цена", image: "img/products/tomatoes.png", category: "Скидки" },
+          { id: "m7", name: "Блинчики с матчей и начинкой манго-маракуйя 140г", price: 139.99, badge: "Финальная цена", image: "img/products/pancakes.png", category: "Готовая еда" },
+          { id: "m8", name: "Салат Цезарь с креветками 200г", price: 299.99, badge: "Финальная цена", image: "img/products/cesar.png", category: "Готовая еда" },
+          { id: "m9", name: "Вафли Bueno с молочным шоколадом и молочно-ореховой начинкой Kinder 43г", price: 94.99, badge: "Финальная цена", image: "img/products/kinder1.png", category: "Сладкое" },
+          { id: "m10", name: "Конфеты с цельным миндальным орехом в кокосовой обсыпке в сундуке Raffaello 240г", price: 819.99, badge: "Финальная цена", image: "img/products/raffaelo.png", category: "Сладкое" },
+          { id: "m11", name: "Растворимый кофе сублимированный Эспрессо Диторино Maccoffee 190г", price: 569.99, badge: "Финальная цена", image: "img/products/maccoffe.png", category: "Чай, кофе" },
+          { id: "m12", name: "Чай черный Curtis Perfect Brunch классический 100пак 170г", price: 289.99, badge: "Финальная цена", image: "img/products/tea.png", category: "Чай, кофе" }
+        ]
+      },
+      dodo: {
+        name: "Додо Пицца",
+        theme: "theme-dodo",
+        address: "г. Новокузнецк",
+        defaultTitle: "Пиццы",
+        categories: ["Пиццы", "Комбо", "Римские пиццы", "Закуски", "Кофе и чай"],
+        products: [
+          { id: "d1", name: "Мясная", price: 825, badge: "", image: "img/products/meatPizza.webp", size: "30 см, традиционное тесто 30, 590 г", category: "Пиццы" },
+          { id: "d2", name: "Ветчина и грибы", price: 735, badge: "", image: "img/products/ham-mushrooms.webp", size: "30 см, традиционное тесто 30, 590 г", category: "Пиццы" },
+          { id: "d3", name: "На всю семью", price: 1085, badge: "", image: "img/products/combo1.webp", size: "две пиццы 25 см для взрослых, пицца-мишка для малышей и десерт", category: "Комбо" },
+          { id: "d4", name: "5 пицц", price: 2485, badge: "", image: "img/products/combo2.webp", size: "5 средних пицц для компании из 10–15 человек", category: "Комбо" },
+          { id: "d5", name: "Римская Кон карне", price: 659, badge: "новинка", image: "img/products/rimskaya1.webp", size: "Римская, 370 г", category: "Римские пиццы" },
+          { id: "d6", name: "Римская Сырная", price: 495, badge: "новинка", image: "img/products/rimskaya2.webp", size: "Римская, 310 г", category: "Римские пиццы" },
+          { id: "d7", name: "Додстер", price: 259, badge: "", image: "img/products/dodster.webp", size: "Стандартный, 190 г", category: "Закуски" },
+          { id: "d8", name: "Кофе Карамельный капучино", price: 185, badge: "хит", image: "img/products/dodoCoffe1.webp", size: "0.3 л, 230 г", category: "Кофе и чай" }
+        ]
+      },
+      samokat: {
+        name: "Самокат",
+        theme: "theme-samokat",
+        address: "г. Новокузнецк",
+        defaultTitle: "Рекомендуем",
+        categories: ["Новогодние вкусы", "Готовая еда", "Хлеб и выпечка", "Молочное"],
+        products: [
+          { id: "s1", name: "Мандарины, отборные 600г", price: 199, oldPrice: 249, badge: "", image: "img/products/samokat_mandarin.png", category: "Новогодние вкусы" },
+          { id: "s2", name: "Салат «Сельдь под шубой» 200г", price: 259, badge: "", image: "img/products/samokat_salat.png", category: "Новогодние вкусы" },
+          { id: "s3", name: "Сырники с малиновым вареньем 180г", price: 309, badge: "", image: "img/products/samokat_sirniki.png", category: "Готовая еда" },
+          { id: "s4", name: "Белая рыба по-средиземноморски Мирлис, с томатами 240г", price: 499, oldPrice: 699, badge: "", image: "img/products/samokat_whiteFish.png", category: "Готовая еда" },
+          { id: "s5", name: "Мини-багет Всё горячее, с чесноком 180г", price: 179, badge: "", image: "img/products/samokat_bread.png", category: "Хлеб и выпечка" },
+          { id: "s6", name: "Коллекция круассанов с миндалём, с малиной и с солёной карамелью, 3 шт. 180г", price: 309, oldPrice: 379, badge: "", image: "img/products/samokat_cruassan.png", category: "Хлеб и выпечка" },
+          { id: "s7", name: "Козье молоко Самокат, 2,8-5,6%, цельное 500мл", price: 149, badge: "", image: "img/products/samokat_milk1.png", category: "Молочное" },
+          { id: "s8", name: "Сыр Белебеевский, полутвёрдый, нарезка 120г", price: 199, oldPrice: 231, badge: "", image: "img/products/samokat_cheese1.png", category: "Молочное" },
+        ]
+      }
+    };
+
+    let currentProvider = null;
+    let cart = [];
+    let activeCategory = null;
+
+    function openDeliveryChoose() {
+      deliveryChoose.hidden = false;
+      deliveryShop.hidden = true;
+      deliveryShop.innerHTML = "";
+      currentProvider = null;
+      cart = [];
+      activeCategory = null;
+    }
+
+    function startProvider(key) {
+      currentProvider = key;
+      cart = [];
+      activeCategory = null;
+      deliveryChoose.hidden = true;
+      deliveryShop.hidden = false;
+
+      const provider = PROVIDERS[key];
+      renderShop(provider, key);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderShop(provider, key) {
+      if (key === "dodo") {
+        deliveryShop.innerHTML = `
+          <div class="shop-screen shop-screen--dodo theme-dodo">
+            <header class="dodo-header">
+              <div class="dodo-header__left">
+                <button class="dodo-back" type="button" data-back-choose title="Выбрать другой сервис">←</button>
+                <img class="dodo-logo__img" src="img/dodo_logo1.png" alt="Додо Пицца" />
+              </div>
+              <div class="dodo-header__address">
+                <div>
+                  <strong>г. Новокузнецк</strong> · Доставка по городу
+                  <span class="dodo-time">Около 15 мин</span>
+                </div>
+              </div>
+              <div class="dodo-header__actions">
+                <button class="dodo-cart-btn" type="button" data-toggle-cart>Корзина <span data-cart-count>0</span></button>
+              </div>
+            </header>
+
+            <div class="dodo-body">
+              <div class="dodo-main">
+                <div class="dodo-cats">
+                  ${provider.categories.map((c, i) => `<button class="dodo-cat ${i === 0 ? 'active' : ''}" type="button" data-category="${c}">${c}</button>`).join("")}
+                </div>
+
+                <h2 class="dodo-section-title" data-shop-title>${provider.defaultTitle}</h2>
+                <div class="dodo-grid" data-shop-grid></div>
+              </div>
+
+              <aside class="cart-panel" data-cart-panel hidden>
+                <div class="cart-panel__head">
+                  <span data-cart-title>Корзина</span>
+                  <button type="button" data-cart-close>✕</button>
+                </div>
+                <div class="cart-panel__address">г. Новокузнецк</div>
+                <div class="cart-panel__list" data-cart-list></div>
+                <div class="cart-panel__footer">
+                  <div class="cart-panel__total" data-cart-total>0 ₽</div>
+                  <button class="cart-panel__order dodo-order-btn" type="button" data-order-btn>К оформлению</button>
+                </div>
+                <div class="cart-receipt" data-receipt hidden></div>
+              </aside>
+            </div>
+          </div>
+        `;
+      } else if (key === "magnit") {
+        deliveryShop.innerHTML = `
+          <div class="shop-screen theme-magnit">
+            <header class="magnit-header">
+              <div class="magnit-header__top">
+                <button class="magnit-back" type="button" data-back-choose>←</button>
+                <div class="magnit-logo">
+                  <img class="magnit-logo__img" src="img/magnit_logo1.svg" alt="Магнит" />
+                </div>
+                <div class="magnit-search">
+                  <input type="text" placeholder="Искать товары" data-search-input />
+                  <button type="button" data-search-btn>Найти</button>
+                </div>
+                <div class="magnit-header__right">
+                  <span class="magnit-pickup">г. Новокузнецк</span>
+                  <button class="magnit-cart-btn" type="button" data-toggle-cart>Корзина <span data-cart-count>0</span></button>
+                </div>
+              </div>
+            </header>
+
+            <div class="magnit-body">
+              <div class="magnit-cats">
+                ${provider.categories.map(c => `<button class="magnit-cat" type="button" data-category="${c}">${c}</button>`).join("")}
+              </div>
+              <h2 class="magnit-section-title" data-shop-title>${provider.defaultTitle}</h2>
+              <div class="magnit-grid" data-shop-grid></div>
+
+              <aside class="cart-panel" data-cart-panel hidden>
+                <div class="cart-panel__head">
+                  <span>Корзина</span>
+                  <button type="button" data-cart-close>✕</button>
+                </div>
+                <div class="cart-panel__list" data-cart-list></div>
+                <div class="cart-panel__footer">
+                  <div class="cart-panel__total" data-cart-total>0 ₽</div>
+                  <button class="cart-panel__order magnit-order-btn" type="button" data-order-btn>Оформить</button>
+                </div>
+                <div class="cart-receipt" data-receipt hidden></div>
+              </aside>
+            </div>
+          </div>
+        `;
+      } else {
+        deliveryShop.innerHTML = `
+          <div class="shop-screen theme-samokat">
+            <header class="samokat-header">
+              <button class="samokat-back" type="button" data-back-choose>←</button>
+              <img class="samokat-logo__img" src="img/samokat_logo1.svg" alt="Самокат"/>
+              <div class="samokat-search"><input type="text" placeholder="Искать в Самокате" data-search-input /></div>
+              <button class="samokat-cart-btn" type="button" data-toggle-cart>Корзина <span data-cart-count>0</span></button>
+            </header>
+
+            <div class="samokat-body">
+              <div class="samokat-sidebar">
+                <div class="samokat-side-title">Продукты</div>
+                ${provider.categories.map(c => `<div class="samokat-side-item" data-category="${c}">${c}</div>`).join("")}
+              </div>
+              <div class="samokat-main">
+                <h2 class="samokat-section-title" data-shop-title>${provider.defaultTitle}</h2>
+                <div class="samokat-grid" data-shop-grid></div>
+              </div>
+
+              <aside class="cart-panel" data-cart-panel hidden>
+                <div class="cart-panel__head">
+                  <span>Корзина</span>
+                  <button type="button" data-cart-close>✕</button>
+                </div>
+                <div class="cart-panel__list" data-cart-list></div>
+                <div class="cart-panel__footer">
+                  <div class="cart-panel__total" data-cart-total>0 ₽</div>
+                  <button class="cart-panel__order samokat-order-btn" type="button" data-order-btn>К оформлению</button>
+                </div>
+                <div class="cart-receipt" data-receipt hidden></div>
+              </aside>
+            </div>
+          </div>
+        `;
+      }
+
+      if (!deliveryShop.querySelector(".floating-cart-btn")) {
+        const fab = document.createElement("button");
+        fab.type = "button";
+        fab.className = "floating-cart-btn";
+        fab.innerHTML = '🛒 Корзина <span data-cart-count>0</span>';
+        fab.addEventListener("click", () => {
+          const panel = deliveryShop.querySelector("[data-cart-panel]");
+          if (panel) {
+            panel.hidden = false;
+            panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            fab.classList.add("is-hidden");
+          }
+        });
+        deliveryShop.appendChild(fab);
+      }
+
+      const grid = deliveryShop.querySelector("[data-shop-grid]");
+      const titleEl = deliveryShop.querySelector("[data-shop-title]");
+
+      function renderProducts(filterText = "") {
+        const query = filterText.trim().toLowerCase();
+        grid.innerHTML = "";
+        provider.products
+          .filter(p => {
+            if (activeCategory && p.category && p.category !== activeCategory) return false;
+            if (query && !p.name.toLowerCase().includes(query)) return false;
+            return true;
+          })
+          .forEach(p => {
+            const card = document.createElement("article");
+            card.className = "shop-card";
+            const badgeHtml = p.badge ? `<span class="shop-badge">${p.badge}</span>` : "";
+            const oldPriceHtml = p.oldPrice ? `<span class="shop-oldprice">${p.oldPrice} ₽</span>` : "";
+            const sizeHtml = p.size ? `<div class="shop-size">${p.size}</div>` : "";
+            const imageHtml = p.image
+              ? `<img class="shop-card__img" src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.parentElement.classList.add('shop-card__image--empty');" />`
+              : `<div class="shop-card__stub">${(p.name || "Т").charAt(0).toUpperCase()}</div>`;
+
+            card.innerHTML = `
+              <div class="shop-card__image">${badgeHtml}${imageHtml}</div>
+              <div class="shop-card__name">${p.name}</div>
+              ${sizeHtml}
+              <div class="shop-card__bottom">
+                <div class="shop-card__price"><strong>${p.price} ₽</strong> ${oldPriceHtml}</div>
+                <button class="shop-card__add" type="button">В корзину</button>
+              </div>
+            `;
+            const addBtn = card.querySelector(".shop-card__add");
+            addBtn.addEventListener("click", () => {
+              addToCart(p);
+              addBtn.textContent = "Добавлено";
+              addBtn.classList.add("is-added");
+              setTimeout(() => {
+                addBtn.textContent = "В корзину";
+                addBtn.classList.remove("is-added");
+              }, 900);
+            });
+            grid.appendChild(card);
+          });
+        if (grid.children.length === 0) {
+          grid.innerHTML = '<p class="hint">Ничего не найдено. Попробуйте другую категорию или поиск.</p>';
+        }
+        if (titleEl) {
+          titleEl.textContent = activeCategory ? activeCategory : provider.defaultTitle;
+        }
+      }
+
+      renderProducts();
+
+      deliveryShop.querySelectorAll("[data-category]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-category");
+          activeCategory = activeCategory === cat ? null : cat;
+          deliveryShop.querySelectorAll("[data-category]").forEach(b => b.classList.toggle("active", b.getAttribute("data-category") === activeCategory));
+          renderProducts(deliveryShop.querySelector("[data-search-input]")?.value || "");
+        });
+      });
+
+      const searchInput = deliveryShop.querySelector("[data-search-input]");
+      const searchBtn = deliveryShop.querySelector("[data-search-btn]");
+      if (searchInput) {
+        searchInput.addEventListener("input", () => renderProducts(searchInput.value));
+      }
+      if (searchBtn) {
+        searchBtn.addEventListener("click", () => renderProducts(searchInput.value));
+      }
+
+      const cartPanel = deliveryShop.querySelector("[data-cart-panel]");
+      const fabBtn = deliveryShop.querySelector(".floating-cart-btn");
+
+      function syncFabWithCart() {
+        if (!fabBtn || !cartPanel) return;
+        fabBtn.classList.toggle("is-hidden", !cartPanel.hidden);
+      }
+
+      deliveryShop.querySelector("[data-toggle-cart]").addEventListener("click", () => {
+        cartPanel.hidden = !cartPanel.hidden;
+        syncFabWithCart();
+      });
+
+      deliveryShop.querySelector("[data-cart-close]").addEventListener("click", () => {
+        cartPanel.hidden = true;
+        syncFabWithCart();
+      });
+
+      deliveryShop.querySelector("[data-back-choose]").addEventListener("click", openDeliveryChoose);
+
+      deliveryShop.querySelector("[data-order-btn]").addEventListener("click", () => {
+        if (cart.length === 0) { alert("Корзина пуста."); return; }
+        const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+        unlockAchievement("delivery");
+
+        const confirmScreen = document.createElement("div");
+        confirmScreen.className = "order-confirm-overlay";
+        confirmScreen.innerHTML = `
+          <div class="order-confirm-card">
+            <h2>Учебный заказ оформлен!</h2>
+            <p>Сервис: <strong>${provider.name}</strong></p>
+            <p>Адрес: <strong>г. Новокузнецк</strong></p>
+            <p>Сумма: <strong>${total.toFixed(2)} ₽</strong></p>
+            <p class="hint">Это учебный заказ. Оплата не производится, данные никуда не отправляются.</p>
+            <div class="order-confirm-actions">
+              <button class="btn" type="button" data-continue>Продолжить покупки</button>
+              <button class="btn btn--secondary" type="button" data-go-home>Вернуться в главное меню</button>
+            </div>
+          </div>
+        `;
+        deliveryApp.appendChild(confirmScreen);
+
+        confirmScreen.querySelector("[data-continue]").addEventListener("click", () => {
+          confirmScreen.remove();
+          cart = [];
+          activeCategory = null;
+          startProvider(key);
+        });
+        confirmScreen.querySelector("[data-go-home]").addEventListener("click", () => {
+          confirmScreen.remove();
+          cart = [];
+          activeCategory = null;
+          showScreen("home");
+        });
+      });
+
+      renderCart();
+    }
+
+    function addToCart(product) {
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) existing.qty++;
+      else cart.push({ ...product, qty: 1 });
+      renderCart();
+    }
+
+    function renderCart() {
+      const list = deliveryShop.querySelector("[data-cart-list]");
+      if (!list) return;
+      list.innerHTML = "";
+
+      const totalCount = cart.reduce((s, i) => s + i.qty, 0);
+      const countEls = deliveryShop.querySelectorAll("[data-cart-count]");
+      countEls.forEach(el => {
+        el.textContent = totalCount;
+        el.classList.remove("cart-count-pulse");
+        void el.offsetWidth;
+        el.classList.add("cart-count-pulse");
+      });
+
+      const titleEl = deliveryShop.querySelector("[data-cart-title]");
+      if (titleEl) {
+        titleEl.textContent = cart.length === 0
+          ? "Корзина"
+          : `${totalCount} товаров`;
+      }
+
+      if (cart.length === 0) {
+        list.innerHTML = '<p class="hint">Корзина пуста. Добавьте товары из каталога.</p>';
+        deliveryShop.querySelector("[data-cart-total]").textContent = "0 ₽";
+        return;
+      }
+
+      let total = 0;
+      cart.forEach(item => {
+        total += item.price * item.qty;
+        const row = document.createElement("div");
+        row.className = "shop-cart-item";
+        const cartImageHtml = item.image
+          ? `<img class="cart-item-img" src="${item.image}" alt="${item.name}" onerror="this.style.display='none';" />`
+          : `<div class="cart-item-stub">${(item.name || "Т").charAt(0).toUpperCase()}</div>`;
+
+        row.innerHTML = `
+          <div class="cart-item-info">
+            ${cartImageHtml}
+            <div>
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-size">${item.size || ""}</div>
+            </div>
+          </div>
+          <div class="cart-item-bottom">
+            <strong>${(item.price * item.qty).toFixed(2).replace(/\.00$/, "")} ₽</strong>
+            <div class="shop-cart-controls">
+              <button type="button" data-minus>−</button>
+              <span>${item.qty}</span>
+              <button type="button" data-plus>+</button>
+            </div>
+          </div>
+        `;
+        row.querySelector("[data-minus]").addEventListener("click", () => {
+          if (item.qty > 1) { item.qty--; renderCart(); }
+          else { cart = cart.filter(i => i.id !== item.id); renderCart(); }
+        });
+        row.querySelector("[data-plus]").addEventListener("click", () => {
+          item.qty++; renderCart();
+        });
+        list.appendChild(row);
+      });
+
+      deliveryShop.querySelector("[data-cart-total]").textContent = `${total.toFixed(2).replace(/\.00$/, "")} ₽`;
+    }
+
+    deliveryChoose.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-provider]");
+      if (!btn) return;
+      startProvider(btn.dataset.provider);
+    });
+
+    document.querySelector("[data-start-doctor]").addEventListener("click", (e) => {
+      e.preventDefault();
+      initDoctorSandbox();
+      showScreen("doctor");
+    });
+
+    document.querySelector("[data-start-delivery]").addEventListener("click", (e) => {
+      e.preventDefault();
+      openDeliveryChoose();
+      showScreen("delivery");
+    });
+
+    document.querySelector(".logo").addEventListener("click", (e) => {
+      e.preventDefault();
+      showScreen("home");
+    });
+  </script>
 </body>
 </html>
